@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca Escola</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ===================== LOGIN ===================== -->
+<section id="tela-login" class="login-wrap">
+    <form id="form-login" class="card login-card">
+        <h1>📚 Biblioteca Escola</h1>
+        <p class="muted">Entre com seu usuario do sistema</p>
+        <label>E-mail
+            <input type="email" id="login-email" value="admin@biblioteca.com" required autocomplete="username">
+        </label>
+        <label>Senha
+            <input type="password" id="login-senha" value="admin123" required autocomplete="current-password">
+        </label>
+        <button type="submit" class="btn primary">Entrar</button>
+        <p id="login-erro" class="erro" hidden></p>
+    </form>
+</section>
+
+<!-- ===================== APP ===================== -->
+<div id="tela-app" hidden>
+    <header class="topbar">
+        <strong>📚 Biblioteca Escola</strong>
+        <nav id="nav"></nav>
+        <span class="spacer"></span>
+        <span id="usuario-info" class="muted"></span>
+        <button id="btn-logout" class="btn ghost">Sair</button>
+    </header>
+
+    <main id="conteudo"></main>
+</div>
+
+<!-- ===================== MODAL ===================== -->
+<dialog id="modal">
+    <form method="dialog" id="modal-form">
+        <h3 id="modal-titulo"></h3>
+        <div id="modal-campos"></div>
+        <p id="modal-erro" class="erro" hidden></p>
+        <menu>
+            <button value="cancel" class="btn ghost" type="submit" formnovalidate>Cancelar</button>
+            <button value="ok" class="btn primary" id="modal-ok">Salvar</button>
+        </menu>
+    </form>
+</dialog>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>

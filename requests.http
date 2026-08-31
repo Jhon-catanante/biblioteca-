@@ -1,0 +1,105 @@
+### ==========================================================
+###  Biblioteca Escola - requisicoes de exemplo
+###  (use a extensao "REST Client" do VS Code ou o HTTP client do IntelliJ)
+### ==========================================================
+
+@host = http://localhost:8080
+
+### 1) Login como admin (usuario semeado no primeiro start)
+# @name login
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@biblioteca.com",
+  "senha": "admin123"
+}
+
+### Guarda o token retornado
+@token = {{login.response.body.token}}
+
+### 2) Criar um funcionario (somente ADMIN)
+POST {{host}}/api/auth/register
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "nome": "Maria Funcionaria",
+  "email": "maria@biblioteca.com",
+  "senha": "senha123",
+  "role": "FUNCIONARIO"
+}
+
+### 3) Cadastrar livro
+POST {{host}}/api/livros
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "titulo": "Dom Casmurro",
+  "autor": "Machado de Assis",
+  "isbn": "9788535910663",
+  "anoPublicacao": 1899,
+  "quantidadeTotal": 3
+}
+
+### 4) Cadastrar leitor (aluno)
+POST {{host}}/api/leitores
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "nome": "Joao Aluno",
+  "matricula": "2024001",
+  "email": "joao@escola.com",
+  "telefone": "11999990000",
+  "turma": "3A"
+}
+
+### 5) Registrar emprestimo (prazo calculado pela regra DIAS_PRAZO_DEVOLUCAO)
+POST {{host}}/api/emprestimos
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "livroId": 1,
+  "leitorId": 1
+}
+
+### 6) Listar emprestimos
+GET {{host}}/api/emprestimos
+Authorization: Bearer {{token}}
+
+### 7) Listar emprestimos em atraso
+GET {{host}}/api/emprestimos/atrasados
+Authorization: Bearer {{token}}
+
+### 8) Prorrogar prazo do emprestimo 1 (SOMENTE ADMIN)
+POST {{host}}/api/emprestimos/1/prorrogacao
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "diasAdicionais": 7,
+  "motivo": "Aluno pediu mais tempo"
+}
+
+### 9) Registrar devolucao do emprestimo 1
+POST {{host}}/api/emprestimos/1/devolucao
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{}
+
+### 10) Ver regras de negocio atuais
+GET {{host}}/api/configuracoes
+Authorization: Bearer {{token}}
+
+### 11) Alterar uma regra de negocio (SOMENTE ADMIN) - ex.: prazo de 14 -> 21 dias
+PUT {{host}}/api/configuracoes/DIAS_PRAZO_DEVOLUCAO
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "valor": "21"
+}
